@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#0b3b36">
+    <title>Uzima Apartments — Rent & Water</title>
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --card: #fff;
+            --ink: #0b1b18;
+            --muted: #64748b;
+            --line: #e3e9ee;
+            --brand: #0f766e;
+            --brand-d: #0b5a54;
+            --brand-l: #e6f4f1;
+            --ok: #059669;
+            --ok-l: #e7f7f0;
+            --warn: #d97706;
+            --warn-l: #fef4e6;
+            --bad: #dc2626;
+            --bad-l: #fdecec;
+            --r: 16px;
+            --sh: 0 1px 2px rgba(16, 24, 40, .05), 0 6px 20px rgba(16, 24, 40, .06)
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            font-size: 15px;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            overscroll-behavior-y: none
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            margin: 0;
+            font-weight: 650;
+            letter-spacing: -.01em
+        }
+
+        .num {
+            font-variant-numeric: tabular-nums
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .tiny {
+            font-size: 12px
+        }
+
+        .top {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            color: #fff;
+            background: linear-gradient(135deg, #0b3b36 0%, #0f766e 100%);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 12px rgba(11, 59, 54, .25)
+        }
+
+        .logo {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, .16);
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: -.5px
+        }
+
+        .logo.big {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            font-size: 26px;
+            margin: 0 auto 14px;
+            background: linear-gradient(135deg, #0b3b36, #0f766e);
+            color: #fff
+        }
+
+        .top .bname {
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.2
+        }
+
+        .top .brole {
+            font-size: 11.5px;
+            opacity: .75;
+            margin-top: 1px
+        }
+
+        .top .spacer {
+            flex: 1
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .14);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 16px
+        }
+
+        .main {
+            padding: 16px 16px calc(96px + env(safe-area-inset-bottom));
+            max-width: 920px;
+            margin: 0 auto
+        }
+
+        .nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 45;
+            display: flex;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--line);
+            padding-bottom: env(safe-area-inset-bottom)
+        }
+
+        .nav a {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            padding: 9px 4px 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 10.5px;
+            font-weight: 600
+        }
+
+        .nav a.on {
+            color: var(--brand)
+        }
+
+        .nav svg {
+            width: 21px;
+            height: 21px
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--r);
+            box-shadow: var(--sh);
+            padding: 14px;
+            margin-bottom: 12px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .row.end {
+            justify-content: flex-end;
+            margin-top: 14px
+        }
+
+        .row.between {
+            justify-content: space-between
+        }
+
+        .sect {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 2px 10px
+        }
+
+        .sect h3 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            color: var(--muted)
+        }
+
+        .pill {
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 999px;
+            white-space: nowrap
+        }
+
+        .pill.paid {
+            background: var(--ok-l);
+            color: var(--ok)
+        }
+
+        .pill.partial {
+            background: var(--warn-l);
+            color: var(--warn)
+        }
+
+        .pill.unpaid {
+            background: var(--bad-l);
+            color: var(--bad)
+        }
+
+        .pill.none {
+            background: #eef2f5;
+            color: var(--muted)
+        }
+
+        .badge {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 6px;
+            background: var(--brand-l);
+            color: var(--brand-d);
+            letter-spacing: .03em;
+            text-transform: uppercase
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        .stat {
+            background: var(--card);
+            border-radius: var(--r);
+            box-shadow: var(--sh);
+            padding: 13px 14px
+        }
+
+        .stat .k {
+            display: block;
+            font-size: 11.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--muted);
+            margin-bottom: 4px
+        }
+
+        .stat .v {
+            display: block;
+            font-size: 19px;
+            font-weight: 750;
+            letter-spacing: -.02em;
+            font-variant-numeric: tabular-nums
+        }
+
+        .stat.ok .v {
+            color: var(--ok)
+        }
+
+        .stat.bad .v {
+            color: var(--bad)
+        }
+
+        .stat.warn .v {
+            color: var(--warn)
+        }
+
+        .bar {
+            height: 9px;
+            border-radius: 99px;
+            background: #e8edf1;
+            overflow: hidden;
+            margin: 10px 0 6px
+        }
+
+        .bar>i {
+            display: block;
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #0f766e, #10b981)
+        }
+
+        .periodbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px
+        }
+
+        .periodbar .plabel {
+            flex: 1;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15.5px;
+            letter-spacing: -.01em
+        }
+
+        .pbtn {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--card);
+            box-shadow: var(--sh);
+            display: grid;
+            place-items: center;
+            font-size: 17px;
+            color: var(--brand-d);
+            font-weight: 700
+        }
+
+        .unit .uh {
+            font-weight: 750;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .unit .tname {
+            font-weight: 600;
+            margin-top: 6px
+        }
+
+        .unit .tphone {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 1px
+        }
+
+        .unit .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--line)
+        }
+
+        .unit .grid2>div {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px
+        }
+
+        .unit .k {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .unit .v {
+            font-size: 13.5px;
+            font-weight: 650;
+            font-variant-numeric: tabular-nums
+        }
+
+        .unit .v.strong {
+            font-weight: 800
+        }
+
+        .units {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0
+        }
+
+        @media(min-width:640px) {
+            .units {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px
+            }
+
+            .units .card {
+                margin-bottom: 0
+            }
+        }
+
+        label {
+            display: block;
+            margin-bottom: 11px;
+            font-size: 12.5px;
+            font-weight: 650;
+            color: var(--muted)
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            margin-top: 5px;
+            padding: 11px 12px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            background: #fbfcfd;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--ink);
+            -webkit-appearance: none;
+            appearance: none
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--brand);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, .13)
+        }
+
+        input:disabled {
+            background: #f1f4f6;
+            color: var(--muted)
+        }
+
+        select {
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 34px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14.5px;
+            transition: transform .06s ease, opacity .15s
+        }
+
+        .btn:active {
+            transform: scale(.975)
+        }
+
+        .btn.primary {
+            background: var(--brand);
+            color: #fff;
+            box-shadow: 0 3px 10px rgba(15, 118, 110, .28)
+        }
+
+        .btn.ghost {
+            background: #eef2f5;
+            color: var(--ink)
+        }
+
+        .btn.danger {
+            background: var(--bad-l);
+            color: var(--bad)
+        }
+
+        .btn.sm {
+            padding: 8px 13px;
+            font-size: 13px;
+            border-radius: 10px
+        }
+
+        .btn.wide {
+            width: 100%
+        }
+
+        .btn:disabled {
+            opacity: .45;
+            pointer-events: none
+        }
+
+        .wrow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .wrow label {
+            margin: 0
+        }
+
+        .wrow input {
+            padding: 9px 10px;
+            font-size: 14px
+        }
+
+        .li {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .li:last-child {
+            border-bottom: none;
+            padding-bottom: 0
+        }
+
+        .li:first-child {
+            padding-top: 0
+        }
+
+        .av {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--brand-l);
+            color: var(--brand-d);
+            display: grid;
+            place-items: center;
+            font-weight: 750;
+            font-size: 14px;
+            flex: none
+        }
+
+        .li .t {
+            flex: 1;
+            min-width: 0
+        }
+
+        .li .t b {
+            display: block;
+            font-size: 14px;
+            font-weight: 650;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .li .t small {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .li .amt {
+            font-weight: 750;
+            font-variant-numeric: tabular-nums;
+            font-size: 14.5px;
+            text-align: right
+        }
+
+        .login {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(1200px 500px at 50% -10%, #0f766e22, #f4f6f8 60%)
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--card);
+            border-radius: 22px;
+            box-shadow: 0 8px 40px rgba(11, 59, 54, .13);
+            padding: 28px 22px
+        }
+
+        .login-card h1 {
+            font-size: 21px;
+            margin-bottom: 4px;
+            text-align: center
+        }
+
+        .login-card>p {
+            margin: 0 0 20px;
+            font-size: 13.5px;
+            text-align: center
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: 13px;
+            font-weight: 600;
+            min-height: 18px;
+            margin-top: 8px
+        }
+
+        #modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none
+        }
+
+        #modal.open {
+            display: block
+        }
+
+        .sheet-wrap {
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 27, 24, .45);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center
+        }
+
+        @media(min-width:640px) {
+            .sheet-wrap {
+                align-items: center;
+                padding: 20px
+            }
+        }
+
+        .sheet {
+            background: #fff;
+            width: 100%;
+            max-width: 460px;
+            max-height: 92vh;
+            overflow: auto;
+            border-radius: 22px 22px 0 0;
+            padding: 20px 18px calc(20px + env(safe-area-inset-bottom))
+        }
+
+        @media(min-width:640px) {
+            .sheet {
+                border-radius: 22px
+            }
+        }
+
+        .sheet h3 {
+            margin-bottom: 16px;
+            font-size: 17px
+        }
+
+        #toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(88px + env(safe-area-inset-bottom));
+            transform: translate(-50%, 20px);
+            background: #0b1b18;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: .25s;
+            z-index: 200;
+            max-width: 88vw;
+            text-align: center
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0)
+        }
+
+        .empty {
+            text-align: center;
+            padding: 34px 16px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .hr {
+            height: 1px;
+            background: var(--line);
+            margin: 14px 0
+        }
+
+        .audit-line {
+            font-size: 13px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .audit-line:last-child {
+            border-bottom: none
+        }
+
+        .audit-line small {
+            color: var(--muted);
+            display: block;
+            font-size: 11.5px;
+            margin-top: 1px
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+    <div id="modal"></div>
+    <div id="toast"></div>
+    <script>
+        (function () {
+            'use strict';
+
+            const SUPABASE_URL = 'https://bisgzpqofmxfeabzbpos.supabase.co';
+            const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJpc2d6cHFvZm14ZmVhYnpicG9zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NTE1NzEsImV4cCI6MjExMjMyNzU3MX0.kGm-POR0j4_zvcZ8eTP-wPR8Z8RHxWG_1wLqUokDuYU';
+
+            const svg = (p, s = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+            const ICON = {
+                home: svg('<path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9.5 21v-6h5v6"/>'),
+                units: svg('<path d="M4 21V6l8-3 8 3v15"/><path d="M9 21v-6h6v6"/>'),
+                water: svg('<path d="M12 3s6 6.4 6 10.4a6 6 0 0 1-12 0C6 9.4 12 3 12 3z"/>'),
+                cash: svg('<rect x="2.5" y="6" width="19" height="12" rx="2.5"/><circle cx="12" cy="12" r="2.4"/>'),
+                more: svg('<circle cx="5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.4" fill="currentColor" stroke="none"/>'),
+                gear: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7 19.4l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 14.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 10 4.6V4a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>')
+            };
+
+            function thisMonth() {const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')}
+            function today() {const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')}
+            function monthLabel(p) {const [y, m] = p.split('-'); return new Date(+y, +m - 1, 1).toLocaleString('en', {month: 'long', year: 'numeric'})}
+            function shiftMonth(p, k) {const [y, m] = p.split('-').map(Number); const d = new Date(y, m - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0')}
+            function n(v) {return Number(v) || 0}
+            function money(v) {return (S.settings.currency || 'KSh') + ' ' + Math.round(n(v)).toLocaleString('en-KE')}
+            function esc(s) {return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]))}
+            function toast(msg) {const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2400)}
+            function $(id) {return document.getElementById(id)}
+            function val(id) {const e = $(id); return e ? e.value.trim() : ''}
+
+            /* ---------- STATE ---------- */
+            const K_SESS = 'uzima.sess.v2';
+            let S = {
+                settings: {name: 'Uzima Apartments', currency: 'KSh', waterRate: 60},
+                users: [], units: [], readings: [], payments: [], audit: [], approvals: []
+            };
+            let session = null;            // {access_token, user_id, email}
+            let membership = null;         // {organisation_id, role, organisation_name}
+            let curPeriod = thisMonth();
+            let syncing = false, syncState = 'local';
+
+            /* ---------- SUPABASE ---------- */
+            async function sb(path, opts = {}) {
+                const headers = Object.assign({
+                    'apikey': SUPABASE_KEY,
+                    'Authorization': 'Bearer ' + (session ? session.access_token : SUPABASE_KEY),
+                    'Content-Type': 'application/json'
+                }, opts.headers || {});
+                const res = await fetch(SUPABASE_URL + path, Object.assign({}, opts, {headers}));
+                const text = await res.text();
+                let body = null; try {body = text ? JSON.parse(text) : null} catch (e) { }
+                if (!res.ok) {
+                    const msg = (body && (body.message || body.error_description || body.msg)) || text || ('HTTP ' + res.status);
+                    throw new Error(msg);
+                }
+                return body;
+            }
+
+            async function authLogin(email, password) {
+                const body = await sb('/auth/v1/token?grant_type=password', {
+                    method: 'POST',
+                    body: JSON.stringify({email, password})
+                });
+                session = {access_token: body.access_token, user_id: body.user.id, email: body.user.email};
+                localStorage.setItem(K_SESS, JSON.stringify(session));
+                await loadMembership();
+                await loadAll();
+            }
+            async function loadMembership() {
+                const rows = await sb('/rest/v1/my_membership?select=organisation_id,role,organisation_name&limit=1');
+                if (!rows || !rows.length) {
+                    membership = null;
+                    throw new Error('This account is not linked to any organisation yet. Ask the administrator to add you.');
+                }
+                membership = rows[0];
+            }
+            async function loadAll() {
+                if (!membership) return;
+                const org = membership.organisation_id;
+                const [props, units, tenants, payments, readings, approvals, audit] = await Promise.all([
+                    sb('/rest/v1/properties?select=*&organisation_id=eq.' + org + '&limit=1'),
+                    sb('/rest/v1/units?select=*&organisation_id=eq.' + org + '&order=unit_number'),
+                    sb('/rest/v1/tenants?select=*&organisation_id=eq.' + org),
+                    sb('/rest/v1/payments?select=*&organisation_id=eq.' + org + '&order=payment_date.desc'),
+                    sb('/rest/v1/water_readings?select=*&organisation_id=eq.' + org + '&order=period'),
+                    sb('/rest/v1/approvals?select=*&organisation_id=eq.' + org + '&order=created_at.desc&limit=50'),
+                    sb('/rest/v1/audit_logs?select=*&organisation_id=eq.' + org + '&order=created_at.desc&limit=100')
+                ]);
+                const prop = props && props[0] ? props[0] : null;
+
+                S.settings = {
+                    name: prop ? prop.name : (membership.organisation_name || 'Building'),
+                    currency: prop ? (prop.currency || 'KSh') : 'KSh',
+                    waterRate: prop ? n(prop.water_rate) : 60
+                };
+
+                const tenantByUnit = new Map();
+                tenants.forEach(t => {if (t.status === 'active' || !t.status) tenantByUnit.set(t.unit_id, t);});
+
+                S.units = units.map(u => {
+                    const t = tenantByUnit.get(u.id);
+                    return {
+                        id: u.id, number: u.unit_number, type: u.unit_type || 'house',
+                        tenant: t ? t.full_name : '', phone: t ? t.phone : '',
+                        rent: n(u.monthly_rent), moveIn: u.move_in || '',
+                        propertyId: u.property_id
+                    };
+                });
+                S.readings = readings.map(r => ({
+                    id: r.id, unitId: r.unit_id, period: r.period,
+                    prev: n(r.previous_reading), curr: n(r.current_reading),
+                    rate: n(r.rate), amount: n(r.amount)
+                }));
+                S.payments = payments.map(p => ({
+                    id: p.id, unitId: p.unit_id, period: p.period, amount: n(p.amount),
+                    date: p.payment_date, method: p.payment_method, code: p.receipt_code || '',
+                    note: p.note || '', by: p.recorded_by, ts: new Date(p.created_at).getTime()
+                }));
+                S.approvals = approvals.map(a => ({
+                    id: a.id, ts: new Date(a.created_at).getTime(), byName: '',
+                    label: a.label, verb: a.action, coll: a.entity_type, entityId: a.entity_id,
+                    payload: a.payload, status: a.status
+                }));
+                S.audit = audit.map(a => ({
+                    id: a.id, ts: new Date(a.created_at).getTime(), byName: a.user_id,
+                    action: a.action, detail: a.detail
+                }));
+                syncState = 'synced';
+            }
+
+            /* ---------- HELPERS ---------- */
+            function isOwner() {return membership && (membership.role === 'owner' || membership.role === 'manager')}
+            function findUnit(id) {return S.units.find(u => u.id === id)}
+            function readingFor(u, p) {return S.readings.find(r => r.unitId === u.id && r.period === p)}
+            function paymentsFor(u, p) {return S.payments.filter(x => x.unitId === u.id && x.period === p)}
+            function charge(u, p) {const rent = n(u.rent); const r = readingFor(u, p); const water = r ? n(r.amount) : 0; return {rent, water, total: rent + water, hasReading: !!r}}
+            function paidFor(u, p) {return paymentsFor(u, p).reduce((s, x) => s + n(x.amount), 0)}
+            function balanceFor(u, p) {const c = charge(u, p); return c.total - paidFor(u, p)}
+            function arrearsFor(u, p) {const periods = new Set(); S.readings.forEach(r => {if (r.unitId === u.id) periods.add(r.period)}); S.payments.forEach(x => {if (x.unitId === u.id) periods.add(x.period)}); let s = 0; periods.forEach(q => {if (q < p) {const b = balanceFor(u, q); if (b > 0) s += b} }); return s}
+            function statusOf(u, p) {const c = charge(u, p), paid = paidFor(u, p), bal = c.total - paid; if (c.total === 0 && paid === 0) return 'none'; if (bal <= 0) return 'paid'; if (paid > 0) return 'partial'; return 'unpaid'}
+            const STATUS_LABEL = {paid: 'Paid', partial: 'Partial', unpaid: 'Unpaid', none: 'No bill'};
+            function monthStats(p) {let expected = 0; S.units.forEach(u => {expected += charge(u, p).total}); let received = 0; S.payments.forEach(x => {if (x.period === p) received += n(x.amount)}); return {expected, received, outstanding: expected - received}}
+            function totalArrears(p) {let s = 0; S.units.forEach(u => {s += arrearsFor(u, p)}); return s}
+            function lastReadingValue(u, p) {let best = null; S.readings.forEach(r => {if (r.unitId === u.id && r.period < p) {if (!best || r.period > best.period) best = r} }); return best ? n(best.curr) : 0}
+
+            /* ---------- WRITE-THROUGH ---------- */
+            async function auditWrite(action, detail) {
+                try {
+                    await sb('/rest/v1/audit_logs', {
+                        method: 'POST', body: JSON.stringify([{
+                            organisation_id: membership.organisation_id, user_id: session.user_id,
+                            action, detail
+                        }])
+                    });
+                } catch (e) {console.warn('audit failed', e);}
+            }
+            async function upsertUnit(u) {
+                const payload = {
+                    organisation_id: membership.organisation_id, property_id: u.propertyId || null,
+                    unit_number: u.number, unit_type: u.type || 'house',
+                    monthly_rent: n(u.rent), status: 'active', move_in: u.moveIn || null
+                };
+                let unitId = u.id;
+                if (u.id) {
+                    await sb('/rest/v1/units?id=eq.' + u.id, {method: 'PATCH', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify(payload)});
+                } else {
+                    const created = await sb('/rest/v1/units?select=*', {method: 'POST', headers: {'Prefer': 'return=representation'}, body: JSON.stringify([payload])});
+                    unitId = created[0].id; u.id = unitId;
+                }
+                // tenant link
+                const tenantPayload = {
+                    organisation_id: membership.organisation_id, unit_id: unitId,
+                    full_name: u.tenant || '', phone: u.phone || '', status: 'active', move_in: u.moveIn || null
+                };
+                const existing = await sb('/rest/v1/tenants?select=id&unit_id=eq.' + unitId + '&status=eq.active&limit=1');
+                if (existing && existing.length) {
+                    await sb('/rest/v1/tenants?id=eq.' + existing[0].id, {method: 'PATCH', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify(tenantPayload)});
+                } else {
+                    await sb('/rest/v1/tenants', {method: 'POST', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify([tenantPayload])});
+                }
+                await auditWrite(u.id ? 'unit.update' : 'unit.create', 'Unit ' + u.number + ' (' + u.tenant + ')');
+            }
+            async function upsertPayment(p) {
+                const payload = {
+                    organisation_id: membership.organisation_id, unit_id: p.unitId,
+                    amount: n(p.amount), payment_date: p.date, payment_method: p.method,
+                    receipt_code: p.code || null, period: p.period, note: p.note || null,
+                    recorded_by: session.user_id
+                };
+                if (p.id) {
+                    await sb('/rest/v1/payments?id=eq.' + p.id, {method: 'PATCH', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify(payload)});
+                } else {
+                    await sb('/rest/v1/payments', {method: 'POST', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify([payload])});
+                }
+                await auditWrite(p.id ? 'payment.update' : 'payment.create', 'Payment ' + money(p.amount) + ' for period ' + p.period);
+            }
+            async function upsertReading(r) {
+                const payload = {
+                    organisation_id: membership.organisation_id, unit_id: r.unitId,
+                    previous_reading: n(r.prev), current_reading: n(r.curr), rate: n(r.rate),
+                    amount: n(r.amount), period: r.period, recorded_by: session.user_id
+                };
+                if (r.id) {
+                    await sb('/rest/v1/water_readings?id=eq.' + r.id, {method: 'PATCH', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify(payload)});
+                } else {
+                    await sb('/rest/v1/water_readings', {method: 'POST', headers: {'Prefer': 'return=minimal'}, body: JSON.stringify([payload])});
+                }
+                await auditWrite(r.id ? 'reading.update' : 'reading.create', 'Water reading ' + r.prev + '→' + r.curr + ' for ' + r.period);
+            }
+
+            /* ---------- RENDER ---------- */
+            function render() {
+                const root = $('root');
+                if (!session || !membership) {root.innerHTML = viewLogin(); return;}
+                const route = (location.hash || '#/home').replace(/^#/, '') || '/home';
+                root.innerHTML = viewTop() + '<main class="main">' + viewRoute(route) + '</main>' + viewNav(route);
+            }
+            function viewTop() {
+                const sub = (membership.role === 'owner' ? 'Landlord' : (membership.role === 'manager' ? 'Manager' : 'Caretaker')) + ' · ' + (syncState === 'synced' ? 'Online' : 'Offline');
+                return `<header class="top">
+    <div class="logo">${esc((S.settings.name || 'U')[0])}</div>
+    <div><div class="bname">${esc(S.settings.name)}</div><div class="brole">${esc(sub)}</div></div>
+    <div class="spacer"></div>
+    <button class="icon-btn" onclick="A.go('#/settings')" aria-label="Settings">${ICON.gear}</button>
+  </header>`;
+            }
+            function viewNav(route) {
+                const item = (href, label, icon, key) => {const on = route.startsWith(key); return `<a href="${href}" class="${on ? 'on' : ''}">${icon}<span>${label}</span></a>`};
+                return `<nav class="nav">
+    ${item('#/home', 'Home', ICON.home, '/home')}
+    ${item('#/units', 'Units', ICON.units, '/units')}
+    ${item('#/water', 'Water', ICON.water, '/water')}
+    ${item('#/payments', 'Payments', ICON.cash, '/payments')}
+    ${item('#/more', 'More', ICON.more, '/more')}
+  </nav>`;
+            }
+            function viewLogin() {
+                return `<div class="login"><div class="login-card">
+    <div class="logo big">U</div>
+    <h1>${esc((S.settings.name || 'Uzima'))}</h1>
+    <p class="muted">Sign in to continue</p>
+    <label>Email<input id="l_email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+    <label>Password<input id="l_pass" type="password" autocomplete="current-password" placeholder="••••••••"
+      onkeydown="if(event.key==='Enter')A.login()"></label>
+    <div class="err" id="lerr"></div>
+    <button class="btn primary wide" id="l_btn" onclick="A.login()">Sign in</button>
+    <p class="muted tiny" style="margin-top:14px;text-align:center">Accounts are created by the administrator.</p>
+  </div></div>`;
+            }
+            function viewRoute(route) {
+                if (route.startsWith('/unit/')) return viewUnit(route.split('/')[2]);
+                switch (route) {
+                    case '/units': return viewUnits();
+                    case '/water': return viewWater();
+                    case '/payments': return viewPayments();
+                    case '/reports': return viewReports();
+                    case '/audit': return viewAudit();
+                    case '/approvals': return viewApprovals();
+                    case '/settings': return viewSettings();
+                    case '/more': return viewMore();
+                    default: return viewHome();
+                }
+            }
+            function periodBar() {
+                return `<div class="periodbar">
+    <button class="pbtn" onclick="A.shiftPeriod(-1)">‹</button>
+    <div class="plabel">${monthLabel(curPeriod)}</div>
+    <button class="pbtn" onclick="A.shiftPeriod(1)">›</button>
+  </div>`;
+            }
+            function viewHome() {
+                const p = curPeriod, st = monthStats(p), arr = totalArrears(p);
+                const pct = st.expected > 0 ? Math.min(100, Math.round(st.received / st.expected * 100)) : 0;
+                const owing = S.units.map(u => ({u, bal: balanceFor(u, p), ar: arrearsFor(u, p)})).filter(x => x.bal > 0).sort((a, b) => (b.bal + b.ar) - (a.bal + a.ar));
+                const recent = [...S.payments].sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 5);
+                return `${periodBar()}
+  <div class="stats">
+    <div class="stat"><span class="k">Expected</span><span class="v num">${money(st.expected)}</span></div>
+    <div class="stat ok"><span class="k">Received</span><span class="v num">${money(st.received)}</span></div>
+    <div class="stat bad"><span class="k">Outstanding</span><span class="v num">${money(st.outstanding)}</span></div>
+    <div class="stat warn"><span class="k">Arrears</span><span class="v num">${money(arr)}</span></div>
+  </div>
+  <div class="card">
+    <div class="row between"><b>Collection rate</b><b class="num">${pct}%</b></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <div class="row between tiny muted"><span>${money(st.received)} collected</span><span>${money(st.expected)} billed</span></div>
+  </div>
+  <div class="sect"><h3>Not paid — ${monthLabel(p)}</h3><span class="muted tiny">${owing.length} unit${owing.length === 1 ? '' : 's'}</span></div>
+  <div class="card">
+    ${owing.length ? owing.slice(0, 8).map(({u, bal, ar}) => `
+      <div class="li" onclick="A.go('#/unit/${u.id}')" style="cursor:pointer">
+        <div class="av">${esc(u.number)}</div>
+        <div class="t"><b>${esc(u.tenant || '—')}</b><small>${esc(u.number)} · ${ar > 0 ? 'Arrears ' + money(ar) : 'No arrears'}</small></div>
+        <div class="amt" style="color:var(--bad)">${money(bal + ar)}</div>
+      </div>`).join('') : `<div class="empty">Everyone is fully paid 🎉</div>`}
+  </div>
+  <div class="sect"><h3>Recent payments</h3><a href="#/payments" class="tiny" style="color:var(--brand);font-weight:700;text-decoration:none">View all</a></div>
+  <div class="card">
+    ${recent.length ? recent.map(x => {
+                    const u = findUnit(x.unitId) || {number: '?', tenant: ''}; return `
+      <div class="li" onclick="A.go('#/unit/${x.unitId}')" style="cursor:pointer">
+        <div class="av">${esc(u.number)}</div>
+        <div class="t"><b>${esc(u.tenant || '—')}</b><small>${esc(x.method)} · ${esc(x.date)}</small></div>
+        <div class="amt" style="color:var(--ok)">+${money(x.amount)}</div>
+      </div>`}).join('') : `<div class="empty">No payments recorded yet</div>`}
+  </div>`;
+            }
+            function viewUnits() {
+                const p = curPeriod;
+                return `<div class="sect" style="margin-top:0">
+    <h3>Units &amp; tenants</h3>
+    ${isOwner() ? `<button class="btn primary sm" onclick="A.unitForm()">+ Add unit</button>` : ''}
+  </div>
+  ${S.units.length ? `<div class="units">${S.units.map(u => {
+                    const c = charge(u, p), paid = paidFor(u, p), bal = c.total - paid, ar = arrearsFor(u, p), st = statusOf(u, p);
+                    return `<div class="card unit" onclick="A.go('#/unit/${u.id}')" style="cursor:pointer">
+      <div class="row between">
+        <div class="uh">${esc(u.number)} <span class="badge">${u.type === 'shop' ? 'Shop' : 'House'}</span></div>
+        <span class="pill ${st}">${STATUS_LABEL[st]}</span>
+      </div>
+      <div class="tname">${esc(u.tenant || '—')}</div>
+      <div class="tphone">${esc(u.phone || 'No phone')}</div>
+      <div class="grid2">
+        <div><span class="k">Rent</span><span class="v num">${money(c.rent)}</span></div>
+        <div><span class="k">Water</span><span class="v num">${c.hasReading ? money(c.water) : '—'}</span></div>
+        <div><span class="k">Paid</span><span class="v num" style="color:var(--ok)">${money(paid)}</span></div>
+        <div><span class="k">Balance</span><span class="v strong num" style="color:${bal > 0 ? 'var(--bad)' : 'var(--ok)'}">${money(bal)}</span></div>
+      </div>
+      ${ar > 0 ? `<div class="tiny" style="margin-top:9px;color:var(--warn);font-weight:700">+ ${money(ar)} arrears from earlier months</div>` : ''}
+    </div>`}).join('')}</div>` : `<div class="card empty">No units yet.${isOwner() ? ' Add your first house or shop.' : ' Ask the landlord to add units.'}</div>`}`;
+            }
+            function viewUnit(id) {
+                const u = findUnit(id); if (!u) return `<div class="card empty">Unit not found</div>`;
+                const p = curPeriod, c = charge(u, p), paid = paidFor(u, p), bal = c.total - paid, ar = arrearsFor(u, p), st = statusOf(u, p);
+                const pays = paymentsFor(u, p), r = readingFor(u, p);
+                return `<button class="btn ghost sm" onclick="history.back()" style="margin-bottom:12px">‹ Back</button>
+  <div class="card">
+    <div class="row between">
+      <div class="uh" style="font-size:20px;font-weight:800">${esc(u.number)} <span class="badge">${u.type === 'shop' ? 'Shop' : 'House'}</span></div>
+      <span class="pill ${st}">${STATUS_LABEL[st]}</span>
+    </div>
+    <div style="margin-top:8px">
+      <div style="font-weight:650">${esc(u.tenant || '—')}</div>
+      <div class="muted" style="font-size:13px">${esc(u.phone || 'No phone')} · moved in ${esc(u.moveIn || '—')}</div>
+    </div>
+    <div class="hr"></div>
+    <div class="unit grid2" style="border:none;padding:0;margin:0">
+      <div><span class="k">Rent</span><span class="v num">${money(c.rent)}</span></div>
+      <div><span class="k">Water bill</span><span class="v num">${c.hasReading ? money(c.water) : '—'}</span></div>
+      <div><span class="k">Total billed</span><span class="v num">${money(c.total)}</span></div>
+      <div><span class="k">Paid</span><span class="v num" style="color:var(--ok)">${money(paid)}</span></div>
+      <div><span class="k">Balance</span><span class="v strong num" style="color:${bal > 0 ? 'var(--bad)' : 'var(--ok)'}">${money(bal)}</span></div>
+      <div><span class="k">Arrears</span><span class="v strong num" style="color:${ar > 0 ? 'var(--warn)' : 'var(--muted)'}">${money(ar)}</span></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn primary sm" onclick="A.paymentForm('${u.id}')">Record payment</button>
+      <button class="btn ghost sm" onclick="A.printStatement('${u.id}')">Statement</button>
+      ${isOwner() ? `<button class="btn ghost sm" onclick="A.unitForm('${u.id}')">Edit unit</button>` : ''}
+    </div>
+  </div>
+  <div class="sect"><h3>Water · ${monthLabel(p)}</h3></div>
+  <div class="card">
+    ${r ? `<div class="wrow">
+      <label>Previous<input value="${r.prev}" disabled></label>
+      <label>Current<input value="${r.curr}" disabled></label>
+      <label>Units used<input value="${r.curr - r.prev}" disabled></label>
+      <label>Bill<input value="${money(r.amount)}" disabled></label>
+    </div><div class="row end"><button class="btn ghost sm" onclick="A.readingForm('${u.id}')">Edit reading</button></div>`
+                        : `<div class="empty" style="padding:18px">No reading for this month.<br><button class="btn primary sm" style="margin-top:10px" onclick="A.readingForm('${u.id}')">Add reading</button></div>`}
+  </div>
+  <div class="sect"><h3>Payments · ${monthLabel(p)}</h3></div>
+  <div class="card">
+    ${pays.length ? pays.map(x => `
+      <div class="li">
+        <div class="av" style="background:var(--ok-l);color:var(--ok)">✓</div>
+        <div class="t"><b>${money(x.amount)}</b><small>${esc(x.method)}${x.code ? ' · ' + esc(x.code) : ''} · ${esc(x.date)}</small></div>
+        <button class="btn ghost sm" onclick="A.paymentForm('${u.id}','${x.id}')">Edit</button>
+      </div>`).join('') : `<div class="empty" style="padding:18px">No payments yet this month</div>`}
+  </div>`;
+            }
+            function viewWater() {
+                const p = curPeriod;
+                return `${periodBar()}
+  <div class="card" style="background:linear-gradient(135deg,#0b3b36,#0f766e);color:#fff">
+    <div class="row between"><b>Water rate</b><b class="num">${money(S.settings.waterRate)} / unit</b></div>
+    <div class="tiny" style="opacity:.75;margin-top:4px">Bill = (current − previous) × rate</div>
+  </div>
+  ${S.units.length ? S.units.map(u => {
+                    const r = readingFor(u, p); const prevVal = r ? r.prev : lastReadingValue(u, p);
+                    return `<div class="card">
+      <div class="row between">
+        <div><b>${esc(u.number)}</b> <span class="muted tiny">· ${esc(u.tenant || '—')}</span></div>
+        ${r ? `<span class="pill paid">Saved</span>` : `<span class="pill none">Pending</span>`}
+      </div>
+      ${r ? `<div class="wrow">
+        <label>Previous<input value="${r.prev}" disabled></label>
+        <label>Current<input value="${r.curr}" disabled></label>
+        <label>Units<input value="${r.curr - r.prev}" disabled></label>
+        <label>Bill<input value="${money(r.amount)}" disabled></label>
+      </div><div class="row end"><button class="btn ghost sm" onclick="A.readingForm('${u.id}')">Correct</button></div>`
+                            : `<div class="wrow">
+        <label>Previous<input id="prev_${u.id}" inputmode="decimal" value="${prevVal}" oninput="A.calcWater('${u.id}')"></label>
+        <label>Current<input id="curr_${u.id}" inputmode="decimal" placeholder="0" oninput="A.calcWater('${u.id}')"></label>
+        <label>Units<input id="units_${u.id}" disabled value="0"></label>
+        <label>Bill<input id="amt_${u.id}" disabled value="—"></label>
+      </div><div class="row end"><button class="btn primary sm" onclick="A.saveReading('${u.id}')">Save reading</button></div>`}
+    </div>`}).join('') : `<div class="card empty">No units to read yet</div>`}`;
+            }
+            function viewPayments() {
+                const p = curPeriod;
+                const list = S.payments.filter(x => x.period === p).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                const total = list.reduce((s, x) => s + n(x.amount), 0);
+                return `${periodBar()}
+  <div class="row between" style="margin-bottom:12px">
+    <div class="muted tiny">${list.length} payment${list.length === 1 ? '' : 's'} · <b style="color:var(--ok)">${money(total)}</b></div>
+    <button class="btn primary sm" onclick="A.paymentForm()">+ Record</button>
+  </div>
+  <div class="card">
+    ${list.length ? list.map(x => {
+                    const u = findUnit(x.unitId) || {number: '?', tenant: ''}; return `
+      <div class="li">
+        <div class="av">${esc(u.number)}</div>
+        <div class="t"><b>${esc(u.tenant || '—')}</b><small>${esc(x.method)}${x.code ? ' · ' + esc(x.code) : ''} · ${esc(x.date)}</small></div>
+        <div style="text-align:right">
+          <div class="amt" style="color:var(--ok)">+${money(x.amount)}</div>
+          <button class="btn ghost sm" style="margin-top:5px;padding:4px 9px;font-size:11.5px" onclick="A.paymentForm('${x.unitId}','${x.id}')">Edit</button>
+        </div>
+      </div>`}).join('') : `<div class="empty">No payments recorded for ${monthLabel(p)}</div>`}
+  </div>`;
+            }
+            function viewApprovals() {
+                if (!isOwner()) return `<div class="card empty">Only the landlord can approve changes.</div>`;
+                const pend = S.approvals.filter(a => a.status === 'pending');
+                return `<div class="sect" style="margin-top:0"><h3>Pending approvals</h3><span class="muted tiny">${pend.length}</span></div>
+  ${pend.length ? pend.map(a => `
+    <div class="card">
+      <div class="row between">
+        <div><b>${esc(a.label)}</b><div class="tiny muted">${new Date(a.ts).toLocaleString()}</div></div>
+        <span class="pill partial">${a.verb}</span>
+      </div>
+    </div>`).join('') : `<div class="card empty">No pending changes</div>`}`;
+            }
+            function viewReports() {
+                const p = curPeriod, st = monthStats(p);
+                return `${periodBar()}
+  <div class="stats">
+    <div class="stat"><span class="k">Expected</span><span class="v num">${money(st.expected)}</span></div>
+    <div class="stat ok"><span class="k">Received</span><span class="v num">${money(st.received)}</span></div>
+    <div class="stat bad"><span class="k">Outstanding</span><span class="v num">${money(st.outstanding)}</span></div>
+    <div class="stat warn"><span class="k">Arrears</span><span class="v num">${money(totalArrears(p))}</span></div>
+  </div>
+  <div class="sect"><h3>Downloads — ${monthLabel(p)}</h3></div>
+  <div class="card">
+    <div class="li" onclick="A.exportCSV('summary')" style="cursor:pointer">
+      <div class="av">Σ</div><div class="t"><b>Monthly summary</b><small>Per-unit rent, water, paid, balance</small></div><div class="muted">CSV</div>
+    </div>
+    <div class="li" onclick="A.exportCSV('payments')" style="cursor:pointer">
+      <div class="av">₵</div><div class="t"><b>Payment ledger</b><small>All payments with method &amp; M-Pesa code</small></div><div class="muted">CSV</div>
+    </div>
+    <div class="li" onclick="A.exportCSV('defaulters')" style="cursor:pointer">
+      <div class="av" style="background:var(--bad-l);color:var(--bad)">!</div>
+      <div class="t"><b>Defaulters list</b><small>Who owes, how much, arrears</small></div><div class="muted">CSV</div>
+    </div>
+    <div class="li" onclick="A.printReport()" style="cursor:pointer">
+      <div class="av">⎙</div><div class="t"><b>Printable report</b><small>Choose "Save as PDF" in the print dialog</small></div><div class="muted">PDF</div>
+    </div>
+  </div>`;
+            }
+            function viewAudit() {
+                return `<div class="sect" style="margin-top:0"><h3>Activity history</h3><span class="muted tiny">${S.audit.length} entries</span></div>
+  <div class="card">
+    ${S.audit.length ? S.audit.map(a => `
+      <div class="audit-line"><b>${esc(a.detail)}</b><small>${new Date(a.ts).toLocaleString()} · ${esc(a.action)}</small></div>`).join('') : `<div class="empty" style="padding:18px">No activity yet</div>`}
+  </div>`;
+            }
+            function viewMore() {
+                const pend = S.approvals.filter(a => a.status === 'pending').length;
+                const link = (href, icon, title, sub, badge) => `
+    <div class="li" onclick="A.go('${href}')" style="cursor:pointer">
+      <div class="av">${icon}</div>
+      <div class="t"><b>${title}</b><small>${sub}</small></div>
+      ${badge ? `<span class="pill partial">${badge}</span>` : '<div class="muted">›</div>'}
+    </div>`;
+                return `<div class="sect" style="margin-top:0"><h3>Manage</h3></div>
+  <div class="card">
+    ${link('#/reports', '⎙', 'Reports &amp; downloads', 'CSV, PDF, statements')}
+    ${isOwner() ? link('#/approvals', '✓', 'Approvals', 'Caretaker change requests', pend || '') : ''}
+    ${link('#/audit', '⌚', 'Activity history', 'Who changed what and when')}
+    ${link('#/settings', '⚙', 'Settings', 'Building, water rate, account')}
+  </div>
+  <div class="card">
+    <div class="li" onclick="A.logout()" style="cursor:pointer">
+      <div class="av" style="background:var(--bad-l);color:var(--bad)">⏻</div>
+      <div class="t"><b>Sign out</b><small>${esc(session.email)}</small></div>
+    </div>
+  </div>`;
+            }
+            function viewSettings() {
+                const st = S.settings;
+                return `<div class="sect" style="margin-top:0"><h3>Building</h3></div>
+  <div class="card">
+    <label>Building name<input id="s_name" value="${esc(st.name)}" ${isOwner() ? '' : 'disabled'}></label>
+    <label>Currency symbol<input id="s_cur" value="${esc(st.currency)}" ${isOwner() ? '' : 'disabled'}></label>
+    <label>Water price per unit<input id="s_rate" inputmode="decimal" value="${st.waterRate}" ${isOwner() ? '' : 'disabled'}></label>
+    ${isOwner() ? `<button class="btn primary wide" onclick="A.saveSettings()">Save settings</button>` : ''}
+  </div>
+  <div class="sect"><h3>Account</h3></div>
+  <div class="card">
+    <div class="li"><div class="av">${esc((session.email || '?')[0].toUpperCase())}</div>
+      <div class="t"><b>${esc(session.email)}</b><small>${membership.role} · ${esc(membership.organisation_name)}</small></div></div>
+  </div>
+  <div class="card">
+    <div class="li" onclick="A.logout()" style="cursor:pointer">
+      <div class="av" style="background:var(--bad-l);color:var(--bad)">⏻</div>
+      <div class="t"><b>Sign out</b></div>
+    </div>
+  </div>`;
+            }
+
+            /* ---------- MODALS ---------- */
+            function openModal(html) {const m = $('modal'); m.innerHTML = `<div class="sheet-wrap" onclick="if(event.target===this)A.closeModal()"><div class="sheet">${html}</div></div>`; m.classList.add('open')}
+            function closeModal() {const m = $('modal'); m.classList.remove('open'); m.innerHTML = ''}
+            function unitForm(id) {
+                const u = id ? findUnit(id) : {number: '', type: 'house', tenant: '', phone: '', rent: '', moveIn: today()};
+                openModal(`
+    <h3>${id ? 'Edit unit' : 'New unit'}</h3>
+    <label>Unit / house number<input id="f_number" value="${esc(u.number)}" placeholder="A1"></label>
+    <label>Type<select id="f_type"><option value="house">House</option><option value="shop">Shop</option></select></label>
+    <label>Tenant name<input id="f_tenant" value="${esc(u.tenant)}"></label>
+    <label>Phone number<input id="f_phone" inputmode="tel" value="${esc(u.phone)}"></label>
+    <label>Monthly rent<input id="f_rent" inputmode="decimal" value="${u.rent}"></label>
+    <label>Move-in date<input id="f_movein" type="date" value="${esc(u.moveIn || '')}"></label>
+    <div class="row end"><button class="btn ghost" onclick="A.closeModal()">Cancel</button><button class="btn primary" onclick="A.saveUnit('${id || ''}')">Save</button></div>
+  `);
+                setTimeout(() => {const t = $('f_type'); if (t) t.value = u.type || 'house'}, 0);
+            }
+            async function saveUnit(id) {
+                const obj = {id: id || undefined, number: val('f_number'), type: val('f_type') || 'house', tenant: val('f_tenant'), phone: val('f_phone'), rent: n(val('f_rent')), moveIn: val('f_movein')};
+                if (!obj.number) {toast('Unit number is required'); return }
+                const btn = document.querySelector('.sheet .btn.primary'); if (btn) btn.disabled = true;
+                try {
+                    await upsertUnit(obj);
+                    await loadAll();
+                    closeModal(); render(); toast('Unit saved');
+                } catch (e) {toast('Save failed: ' + e.message); if (btn) btn.disabled = false;}
+            }
+            function paymentForm(unitId, payId) {
+                const existing = payId ? S.payments.find(x => x.id === payId) : null;
+                const u = unitId ? findUnit(unitId) : null;
+                const sel = existing ? existing.unitId : (unitId || '');
+                openModal(`
+    <h3>${existing ? 'Edit payment' : 'Record payment'}</h3>
+    <label>Unit<select id="p_unit" ${existing ? 'disabled' : ''}>
+      <option value="">— select —</option>
+      ${S.units.map(x => `<option value="${x.id}" ${x.id === sel ? 'selected' : ''}>${esc(x.number)} — ${esc(x.tenant || '')}</option>`).join('')}
+    </select></label>
+    <label>Month<select id="p_period">
+      ${periodChoices().map(p => `<option value="${p}" ${p === (existing ? existing.period : curPeriod) ? 'selected' : ''}>${monthLabel(p)}</option>`).join('')}
+    </select></label>
+    <label>Amount received<input id="p_amount" inputmode="decimal" value="${existing ? existing.amount : ''}" placeholder="0"></label>
+    <label>Date paid<input id="p_date" type="date" value="${existing ? existing.date : today()}"></label>
+    <label>Method<select id="p_method">
+      ${['M-Pesa', 'Cash', 'Bank'].map(m => `<option ${existing && existing.method === m ? 'selected' : ''}>${m}</option>`).join('')}
+    </select></label>
+    <label>M-Pesa / transaction code<input id="p_code" value="${existing ? esc(existing.code || '') : ''}" placeholder="e.g. QK12ABC34"></label>
+    <label>Note (optional)<input id="p_note" value="${existing ? esc(existing.note || '') : ''}"></label>
+    <div class="row end"><button class="btn ghost" onclick="A.closeModal()">Cancel</button><button class="btn primary" onclick="A.savePayment('${payId || ''}')">Save</button></div>
+  `);
+                if (u && !existing) {
+                    const c = charge(u, curPeriod);
+                    setTimeout(() => {const a = $('p_amount'); if (a && !a.value) a.value = Math.max(0, c.total - paidFor(u, curPeriod))}, 0);
+                }
+            }
+            function periodChoices() {const out = []; let p = thisMonth(); for (let i = 0; i < 12; i++) {out.push(p); p = shiftMonth(p, -1)} return out.sort().reverse()}
+            async function savePayment(payId) {
+                const existing = payId ? S.payments.find(x => x.id === payId) : null;
+                const obj = {id: payId || undefined, unitId: existing ? existing.unitId : val('p_unit'), period: val('p_period'), amount: n(val('p_amount')), date: val('p_date'), method: val('p_method'), code: val('p_code'), note: val('p_note')};
+                if (!obj.unitId) {toast('Select a unit'); return }
+                if (obj.amount <= 0) {toast('Enter the amount received'); return }
+                if (obj.method === 'M-Pesa' && !obj.code) {toast('M-Pesa code is required'); return }
+                const btn = document.querySelector('.sheet .btn.primary'); if (btn) btn.disabled = true;
+                try {
+                    await upsertPayment(obj);
+                    await loadAll();
+                    closeModal(); render(); toast('Payment saved');
+                } catch (e) {toast('Save failed: ' + e.message); if (btn) btn.disabled = false;}
+            }
+            function readingForm(unitId) {
+                const u = findUnit(unitId);
+                const r = readingFor(u, curPeriod);
+                const prev = r ? r.prev : lastReadingValue(u, curPeriod);
+                openModal(`
+    <h3>Water reading — ${esc(u.number)}</h3>
+    <div class="tiny muted" style="margin-bottom:14px">${esc(u.tenant || '')} · ${monthLabel(curPeriod)} · rate ${money(S.settings.waterRate)}/unit</div>
+    <label>Previous reading<input id="r_prev" inputmode="decimal" value="${prev}" oninput="A.calcModal()"></label>
+    <label>Current reading<input id="r_curr" inputmode="decimal" value="${r ? r.curr : ''}" oninput="A.calcModal()"></label>
+    <label>Units used<input id="r_units" disabled value="${r ? r.curr - r.prev : 0}"></label>
+    <label>Bill amount<input id="r_amt" disabled value="${r ? money(r.amount) : '—'}"></label>
+    <div class="row end"><button class="btn ghost" onclick="A.closeModal()">Cancel</button><button class="btn primary" onclick="A.saveReading2('${unitId}')">Save</button></div>
+  `);
+            }
+            function calcModal() {
+                const prev = n(val('r_prev')), curr = n(val('r_curr'));
+                const units = Math.max(0, curr - prev);
+                $('r_units').value = units;
+                $('r_amt').value = curr >= prev ? money(units * n(S.settings.waterRate)) : '—';
+            }
+            function calcWater(unitId) {
+                const prev = n(val('prev_' + unitId)), curr = n(val('curr_' + unitId));
+                const units = Math.max(0, curr - prev);
+                const ue = $('units_' + unitId), ae = $('amt_' + unitId);
+                if (ue) ue.value = units;
+                if (ae) ae.value = curr >= prev && curr > 0 ? money(units * n(S.settings.waterRate)) : '—';
+            }
+            async function saveReadingInline(unitId) {
+                const u = findUnit(unitId);
+                const prev = n(val('prev_' + unitId)), curr = n(val('curr_' + unitId));
+                if (!curr || curr < prev) {toast('Current reading must be ≥ previous'); return }
+                if (readingFor(u, curPeriod)) {toast('Reading already exists — use Correct'); return }
+                const rate = n(S.settings.waterRate);
+                try {
+                    await upsertReading({unitId, period: curPeriod, prev, curr, rate, amount: (curr - prev) * rate});
+                    await loadAll(); render(); toast('Reading saved');
+                } catch (e) {toast('Save failed: ' + e.message)}
+            }
+            async function saveReading2(unitId) {
+                const u = findUnit(unitId);
+                const prev = n(val('r_prev')), curr = n(val('r_curr'));
+                if (!curr || curr < prev) {toast('Current reading must be ≥ previous'); return }
+                const existing = readingFor(u, curPeriod);
+                const rate = n(S.settings.waterRate);
+                const obj = {id: existing ? existing.id : undefined, unitId, period: curPeriod, prev, curr, rate, amount: (curr - prev) * rate};
+                const btn = document.querySelector('.sheet .btn.primary'); if (btn) btn.disabled = true;
+                try {
+                    await upsertReading(obj);
+                    await loadAll();
+                    closeModal(); render(); toast('Reading saved');
+                } catch (e) {toast('Save failed: ' + e.message); if (btn) btn.disabled = false;}
+            }
+            async function saveSettings() {
+                try {
+                    await sb('/rest/v1/properties?organisation_id=eq.' + membership.organisation_id, {
+                        method: 'PATCH', headers: {'Prefer': 'return=minimal'},
+                        body: JSON.stringify({name: val('s_name'), currency: val('s_cur'), water_rate: n(val('s_rate'))})
+                    });
+                    await auditWrite('settings.update', 'Updated building settings');
+                    await loadAll(); render(); toast('Settings saved');
+                } catch (e) {toast('Save failed: ' + e.message)}
+            }
+            async function logout() {
+                try {await sb('/auth/v1/logout', {method: 'POST'});} catch (e) { }
+                session = null; membership = null; localStorage.removeItem(K_SESS);
+                location.hash = '#/'; render();
+            }
+
+            /* ---------- EXPORTS ---------- */
+            function downloadCSV(name, rows) {
+                const csv = rows.map(r => r.map(c => '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+                const blob = new Blob(['\ufeff' + csv], {type: 'text/csv;charset=utf-8;'});
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 1500); toast('Downloaded ' + name);
+            }
+            function exportCSV(kind) {
+                const p = curPeriod;
+                if (kind === 'summary') {
+                    const rows = [['Unit', 'Type', 'Tenant', 'Phone', 'Rent', 'Water units', 'Water bill', 'Total billed', 'Paid', 'Balance', 'Arrears', 'Status']];
+                    S.units.forEach(u => {
+                        const c = charge(u, p), r = readingFor(u, p), paid = paidFor(u, p);
+                        rows.push([u.number, u.type, u.tenant, u.phone, c.rent, r ? r.curr - r.prev : 0, c.water, c.total, paid, c.total - paid, arrearsFor(u, p), STATUS_LABEL[statusOf(u, p)]])
+                    });
+                    downloadCSV('uzima-summary-' + p + '.csv', rows);
+                }
+                if (kind === 'payments') {
+                    const rows = [['Date', 'Unit', 'Tenant', 'Period', 'Amount', 'Method', 'Code', 'Note']];
+                    S.payments.filter(x => x.period === p).forEach(x => {
+                        const u = findUnit(x.unitId) || {};
+                        rows.push([x.date, u.number, u.tenant, monthLabel(x.period), x.amount, x.method, x.code || '', x.note || ''])
+                    });
+                    downloadCSV('uzima-payments-' + p + '.csv', rows);
+                }
+                if (kind === 'defaulters') {
+                    const rows = [['Unit', 'Tenant', 'Phone', 'Balance this month', 'Arrears', 'Total owed']];
+                    S.units.forEach(u => {
+                        const bal = balanceFor(u, p), ar = arrearsFor(u, p);
+                        if (bal + ar > 0) rows.push([u.number, u.tenant, u.phone, Math.max(0, bal), ar, Math.max(0, bal) + ar])
+                    });
+                    downloadCSV('uzima-defaulters-' + p + '.csv', rows);
+                }
+            }
+            function printDoc(title, bodyHtml) {
+                const w = window.open('', '_blank');
+                if (!w) {toast('Allow pop-ups to print'); return }
+                w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title>
+  <style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;padding:28px;color:#0b1b18;max-width:780px;margin:auto}
+  h1{font-size:19px;margin:0 0 2px}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:24px 0 8px}
+  .sub{color:#64748b;font-size:13px;margin-bottom:18px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;background:#f4f6f8;padding:8px;border-bottom:1px solid #e3e9ee;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#64748b}
+  td{padding:8px;border-bottom:1px solid #eef2f5}.r{text-align:right}
+  .kv{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
+  .box{background:#f4f6f8;border-radius:10px;padding:14px;margin:16px 0}
+  @media print{body{padding:0}}</style></head><body>${bodyHtml}
+  <script>window.onload=function(){setTimeout(function(){window.print()},250)}<\/script></body></html>`);
+                w.document.close();
+            }
+            function printReport() {
+                const p = curPeriod, st = monthStats(p), arr = totalArrears(p);
+                let rows = '';
+                S.units.forEach(u => {
+                    const c = charge(u, p), paid = paidFor(u, p);
+                    rows += `<tr><td>${esc(u.number)}</td><td>${esc(u.tenant)}</td><td class="r">${money(c.rent)}</td><td class="r">${money(c.water)}</td><td class="r">${money(paid)}</td><td class="r">${money(c.total - paid)}</td><td class="r">${money(arrearsFor(u, p))}</td></tr>`
+                });
+                printDoc('Report ' + p, `<h1>${esc(S.settings.name)}</h1><div class="sub">Monthly collection report — ${monthLabel(p)}</div>
+  <div class="box">
+    <div class="kv"><span>Expected</span><b>${money(st.expected)}</b></div>
+    <div class="kv"><span>Received</span><b>${money(st.received)}</b></div>
+    <div class="kv"><span>Outstanding</span><b>${money(st.outstanding)}</b></div>
+    <div class="kv"><span>Arrears from earlier months</span><b>${money(arr)}</b></div>
+  </div>
+  <h2>Per unit</h2>
+  <table><thead><tr><th>Unit</th><th>Tenant</th><th class="r">Rent</th><th class="r">Water</th><th class="r">Paid</th><th class="r">Balance</th><th class="r">Arrears</th></tr></thead><tbody>${rows}</tbody></table>`);
+            }
+            function printStatement(unitId) {
+                const u = findUnit(unitId); if (!u) return;
+                let rows = '';
+                const periods = []; let p = curPeriod;
+                for (let i = 0; i < 6; i++) {periods.push(p); p = shiftMonth(p, -1)}
+                periods.forEach(q => {
+                    const c = charge(u, q), paid = paidFor(u, q);
+                    if (c.total === 0 && paid === 0) return;
+                    rows += `<tr><td>${monthLabel(q)}</td><td class="r">${money(c.rent)}</td><td class="r">${money(c.water)}</td><td class="r">${money(paid)}</td><td class="r">${money(c.total - paid)}</td></tr>`
+                });
+                printDoc('Statement ' + u.number, `<h1>${esc(S.settings.name)}</h1><div class="sub">Tenant statement — ${esc(u.number)} · ${esc(u.tenant || '')}</div>
+  <div class="box">
+    <div class="kv"><span>Unit</span><b>${esc(u.number)} (${u.type})</b></div>
+    <div class="kv"><span>Tenant</span><b>${esc(u.tenant || '—')}</b></div>
+    <div class="kv"><span>Phone</span><b>${esc(u.phone || '—')}</b></div>
+    <div class="kv"><span>Monthly rent</span><b>${money(u.rent)}</b></div>
+    <div class="kv"><span>Outstanding arrears</span><b>${money(arrearsFor(u, curPeriod))}</b></div>
+  </div>
+  <h2>Last 6 months</h2>
+  <table><thead><tr><th>Month</th><th class="r">Rent</th><th class="r">Water</th><th class="r">Paid</th><th class="r">Balance</th></tr></thead><tbody>${rows}</tbody></table>`);
+            }
+
+            /* ---------- PUBLIC API ---------- */
+            window.A = {
+                go(h) {if (location.hash === h) render(); else location.hash = h},
+                async login() {
+                    const email = val('l_email'), pass = val('l_pass');
+                    const err = $('lerr'); const btn = $('l_btn');
+                    err.textContent = ''; btn.disabled = true; btn.textContent = 'Signing in…';
+                    try {
+                        await authLogin(email, pass);
+                        location.hash = '#/home';
+                        render();
+                    } catch (e) {
+                        err.textContent = e.message || 'Sign in failed';
+                        btn.disabled = false; btn.textContent = 'Sign in';
+                    }
+                },
+                logout,
+                shiftPeriod(d) {curPeriod = shiftMonth(curPeriod, d); render()},
+                unitForm, saveUnit, paymentForm, savePayment, readingForm,
+                calcModal, calcWater,
+                saveReading(unitId) {saveReadingInline(unitId)},
+                saveReading2,
+                exportCSV, printReport, printStatement,
+                saveSettings,
+                closeModal
+            };
+
+            /* ---------- BOOT ---------- */
+            async function boot() {
+                try {
+                    const raw = localStorage.getItem(K_SESS);
+                    if (raw) {
+                        const o = JSON.parse(raw);
+                        session = {access_token: o.access_token, user_id: o.user_id, email: o.email};
+                        await loadMembership();
+                        await loadAll();
+                    }
+                } catch (e) {
+                    session = null; membership = null; localStorage.removeItem(K_SESS);
+                }
+                if (!location.hash) location.hash = session ? '#/home' : '#/';
+                window.addEventListener('hashchange', render);
+                render();
+            }
+            boot();
+        })();
+    </script>
+</body>
+
+</html>
